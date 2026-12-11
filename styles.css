@@ -164,6 +164,17 @@ a.footer-photo:focus-visible{outline-offset:-4px}
 @media(max-width:760px){.ride-videos-heading{align-items:flex-start;flex-direction:column;gap:16px}.ride-videos{margin-top:35px;padding-top:30px}.video-grid{gap:12px}.video-card-copy{padding:13px}}
 @media(max-width:480px){.video-grid{grid-template-columns:1fr}.video-card video{max-height:480px}}
 
+/* Direct Facebook access stays visible above the navigation at every width. */
+.facebook-banner{display:flex;align-items:center;justify-content:center;gap:16px;min-height:64px;padding:14px 6%;background:var(--teal);color:var(--bg);line-height:1.5;transition:background .2s}
+.facebook-banner:hover{background:#80e4ee}
+.facebook-banner:focus-visible{outline:3px solid var(--bg);outline-offset:-6px}
+.facebook-icon{flex-shrink:0}
+.facebook-banner-copy{display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px}
+.facebook-banner-copy strong{font-size:15px;font-weight:800}
+.facebook-banner-copy>span{font-size:12px}
+.facebook-banner-arrow{font-size:25px;line-height:1;flex-shrink:0}
+@media(max-width:760px){.facebook-banner{justify-content:flex-start;gap:13px;padding-block:13px}.facebook-banner-copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.facebook-banner-copy strong{font-size:14px}.facebook-banner-copy>span{font-size:10px}.facebook-banner-arrow{margin-left:auto}}
+
 /* Community first: ride invitation and optional lighting in the FAQ. */
 .hero h1{font-size:clamp(82px,9.5vw,144px)}
 .hero-photo{object-position:center center}
@@ -186,3 +197,38 @@ a.footer-photo:focus-visible{outline-offset:-4px}
 .gallery-slider-controls{gap:10px}
 #gallery-dots button{min-width:25px}
 @media(max-width:400px){.gallery-slider-controls{gap:4px}#gallery-dots button{min-width:21px}}
+
+/* Consistent vector icons and a more compact first screen. */
+.icon-definitions{position:absolute;overflow:hidden;pointer-events:none}
+.icon{display:inline-block;width:1em;height:1em;min-width:1em;flex-shrink:0;vertical-align:-.12em}
+.facebook-banner-arrow .icon{width:22px;height:22px}
+.anniversary-star .icon{width:.7em;height:.7em;vertical-align:0}
+.anniversary-toggle .icon,#footer-reel-pause .icon{width:14px;height:14px}
+.hero .eyebrow .icon{width:6px;height:6px}
+.facebook-banner{min-height:52px;padding-block:10px}
+.facebook-icon{width:21px;height:21px}
+.site-header{height:74px}
+.anniversary-strip{padding-block:10px}
+.anniversary-repeat{font-size:clamp(32px,3.4vw,48px)}
+.hero{min-height:650px}
+.hero-content{padding-top:34px;padding-bottom:68px}
+.hero h1{font-size:clamp(76px,8vw,116px);margin-top:20px}
+.hero-location{font-size:22px;margin:12px 0 16px}
+.hero-description{font-size:14px;margin-bottom:20px}
+.hero .button{min-height:48px;padding:13px 20px;gap:16px}
+@media(max-width:760px){
+  .site-header{height:64px}
+  .site-header nav{top:63px}
+  .facebook-banner{padding-block:9px}
+  .anniversary-strip{padding-block:7px}
+  .anniversary-repeat{font-size:30px;gap:18px;padding-right:18px}
+  .anniversary-toggle{margin-inline:12px}
+  .hero{min-height:620px}
+  .hero-photo{height:100%}
+  .hero-content{padding:28px 6% 70px}
+  .hero h1{font-size:clamp(62px,16vw,96px);margin-top:20px}
+  .hero-location{font-size:20px;margin:12px 0 14px}
+  .hero-description{font-size:13px;margin:12px 0 20px}
+  .hero .button-row{gap:10px}
+  .hero .button{font-size:10px;padding:12px 14px;gap:12px}
+}

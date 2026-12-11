@@ -62,7 +62,7 @@ rows.sort(key=lambda r: r['similar'])
 esc = lambda value: html.escape(str(value), quote=True)
 cards = []
 for r in rows:
-    cards.append(f'''        <a class="gallery-photo" data-group="{str(r['label']=='group').lower()}" data-similar="{str(r['similar']).lower()}" href="{esc(r['src'])}" data-category="{esc(r['category'])}" data-caption="{esc(r['caption'])}" aria-label="View photo: {esc(r['alt'])}"><img src="{esc(r['src'])}" alt="{esc(r['alt'])}" width="{r['width']}" height="{r['height']}" loading="lazy" decoding="async"><span class="gallery-photo-caption">{esc(r['caption'])} <span aria-hidden="true">↗</span></span></a>''')
+    cards.append(f'''        <a class="gallery-photo" data-group="{str(r['label']=='group').lower()}" data-similar="{str(r['similar']).lower()}" href="{esc(r['src'])}" data-category="{esc(r['category'])}" data-caption="{esc(r['caption'])}" aria-label="View photo: {esc(r['alt'])}"><img src="{esc(r['src'])}" alt="{esc(r['alt'])}" width="{r['width']}" height="{r['height']}" loading="lazy" decoding="async"><span class="gallery-photo-caption">{esc(r['caption'])} <span aria-hidden="true"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></span></span></a>''')
 p = ROOT/'index.html'; page=p.read_text()
 start=page.index('\n',page.index('<div class="gallery-grid"'))+1
 end=page.index('      </div>',start)

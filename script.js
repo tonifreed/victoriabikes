@@ -1,3 +1,5 @@
+const controlIcon = name => `<svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-${name}"/></svg>`;
+
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#main-nav');
 
@@ -43,7 +45,7 @@ anniversaryToggle.addEventListener('click', () => {
   const paused = anniversary.classList.toggle('is-paused');
   anniversaryToggle.setAttribute('aria-pressed', String(paused));
   anniversaryToggle.setAttribute('aria-label', paused ? 'Resume anniversary ticker' : 'Pause anniversary ticker');
-  anniversaryToggle.innerHTML = paused ? 'Resume ticker <span aria-hidden="true">▷</span>' : 'Pause ticker <span aria-hidden="true">Ⅱ</span>';
+  anniversaryToggle.innerHTML = `${paused ? 'Resume ticker' : 'Pause ticker'} ${controlIcon(paused ? 'play' : 'pause')}`;
 });
 
 // Photo links remain usable when JavaScript or the dialog API is unavailable.
@@ -199,7 +201,7 @@ if (footerReel && footerPause) {
   footerPause.addEventListener('click', () => {
     const paused = footerReel.classList.toggle('is-paused');
     footerPause.setAttribute('aria-pressed', String(paused));
-    footerPause.textContent = paused ? 'Resume photos ▷' : 'Pause photos Ⅱ';
+    footerPause.innerHTML = `${paused ? 'Resume photos' : 'Pause photos'} ${controlIcon(paused ? 'play' : 'pause')}`;
   });
 }
 
